@@ -14,6 +14,7 @@ df = df.dropna(subset=["Funcionarios"])
 
 df = df[~df["Funcionarios"].str.startswith("Total", na=False)]
 df = df.reset_index(drop=True)
+df["Sucursal"] = ""
 # MOSTRAR RESULTADOS SIEMPRE QUE HAYA PRINT SIGNIFICA QUE ESTAN MOSTRANDO RESULTADOS ASI QUE ATTENTIMÑÑ
 print("\nVista previa de datos:")
 print("\nColumnas reales:")
@@ -30,7 +31,7 @@ print("\nColumnas del archivo:")
 print(df.columns)
 
 print("\nPrimeras 10 filas:")
-print(df[["Funcionarios"]].head(10))
+print(df[["Sucursal", "Funcionarios"]].head(10))
 print("\n=== RECORRIDO DE FUNCIONARIOS ===")
 
 for funcionario in df["Funcionarios"].head(10):
@@ -45,7 +46,36 @@ for funcionario in df["Funcionarios"]:
     or funcionario.startswith("SUCURSAL")
     or funcionario.startswith("CENTRO")
     ):
-        print("🏢 Sucursal:", funcionario)
+        sucursal_actual = funcionario
+        print("🏢 Nueva sucursal:", sucursal_actual)
 
     else:
         print("👤 Funcionario:", funcionario)
+print("\n=== PRUEBA ITERROWS ===")
+
+for indice, fila in df.head(5).iterrows():
+
+    print("Fila:", indice)
+    print("Funcionario:", fila["Funcionarios"])
+    print("----------------")
+
+print("\n=== ESCRIBIENDO SUCURSAL ===")
+
+sucursal_actual = ""
+
+for indice, fila in df.iterrows():
+
+    funcionario = fila["Funcionarios"]
+
+    if (
+        funcionario == "CASA MATRIZ"
+        or funcionario.startswith("SUCURSAL")
+        or funcionario.startswith("CENTRO")
+    ):
+        sucursal_actual = funcionario
+
+    else:
+        df.at[indice, "Sucursal"] = sucursal_actual
+
+print("\n=== RESULTADO FINAL ===")
+print(df[["Sucursal", "Funcionarios"]].head(15))
