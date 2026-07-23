@@ -15,6 +15,7 @@ df = df.dropna(subset=["Funcionarios"])
 df = df[~df["Funcionarios"].str.startswith("Total", na=False)]
 df = df.reset_index(drop=True)
 df["Sucursal"] = ""
+
 # MOSTRAR RESULTADOS SIEMPRE QUE HAYA PRINT SIGNIFICA QUE ESTAN MOSTRANDO RESULTADOS ASI QUE ATTENTIMÑÑ
 print("\nVista previa de datos:")
 print("\nColumnas reales:")
@@ -77,5 +78,39 @@ for indice, fila in df.iterrows():
     else:
         df.at[indice, "Sucursal"] = sucursal_actual
 
+# Eliminar filas de sucursales
+
+df = df[
+    ~df["Funcionarios"].str.startswith(
+        ("CASA MATRIZ", "SUCURSAL", "CENTRO"),
+        na=False
+    )
+]
+
+df = df.reset_index(drop=True)
+
+#ELIMINAR FILA DE "FUNCIONARIOS"
+
+df = df[df["Funcionarios"] != "Funcionarios"]
+
+df = df.reset_index(drop=True)
+
 print("\n=== RESULTADO FINAL ===")
 print(df[["Sucursal", "Funcionarios"]].head(15))
+
+print("\n=== FILAS DE SUCURSALES ===")
+
+for indice, fila in df.iterrows():
+
+    funcionario = fila["Funcionarios"]
+
+    if (
+        funcionario == "CASA MATRIZ"
+        or funcionario.startswith("SUCURSAL")
+        or funcionario.startswith("CENTRO")
+    ):
+        print(indice, "-", funcionario)
+
+df.to_excel("reporte_limpio metas y logrados.xlsx", index=False)
+
+print("\nArchivo generado correctamente.")
